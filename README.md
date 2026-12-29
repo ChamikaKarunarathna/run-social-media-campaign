@@ -9,9 +9,9 @@ The `run-social-media-campaign` skill turns Gemini into a structured social medi
 1. **Business Analysis and Multi-Turn Interview**: Reviews your uploaded business details and assets, then asks 2 to 3 focused questions per turn to fill any gaps before confirming a Discovery Summary.
 2. **Goal-Aligned Marketing Plan**: Builds a practical strategy for your chosen time period with objectives, content pillars, platform strategy, posting frequency, promotional hooks, and measurable KPIs.
 3. **Social Media Content and Visual Generation**: Creates platform-tailored captions, CTAs, hashtags, detailed image generation prompts, and actual generated images aligned with your brand palette and aspect ratios.
-4. **Downloadable Content Calendar Export**: Outputs your full schedule in both a clean Markdown table in chat and a downloadable UTF-8 `.csv` file ready for Excel, Google Sheets, or scheduling tools.
+4. **Downloadable Content Calendar and Deliverables Bundle**: Outputs a 10-column Markdown preview table in chat (including exact `Scheduled Time`), a downloadable `captions.docx` Word document, a formatted `calendar.xlsx` Excel workbook, and a `posts.zip` archive containing all post assets and documents.
 
-Built-in defaults keep copy clean (no emojis and no em dashes), default to English (with Sinhala and bilingual support available), follow your brand identity rules, and export both calendar formats. You can override any default directly in chat.
+Built-in defaults keep copy clean (no emojis and no em dashes), default to English (with Sinhala and bilingual support available), follow your brand identity rules, and export the full deliverable bundle (`captions.docx`, `calendar.xlsx`, `posts.zip`, and Markdown preview). You can override any default directly in chat.
 
 ---
 
@@ -83,7 +83,12 @@ Note on visual generation: Creating actual image files inside Phase 3 requires a
 1. **Share your business context and run Phase 1**: Attach any available files and describe your business. Gemini summarizes what it read and asks 2 to 3 focused questions per turn until it has your goals, audience, platforms, timeframe, active offers, and preferences. It pauses at the **Discovery Summary** until you confirm.
 2. **Review and approve Phase 2**: After confirmation, Gemini generates your goal-aligned marketing plan (objectives, content pillars, platform strategy, posting cadence, hooks, and KPIs). Request edits if needed, then approve the plan to begin production.
 3. **Generate posts and visuals in Phase 3**: Gemini produces one formatted entry per scheduled slot containing the caption, CTA, hashtags, detailed image generation prompt, and actual generated image aligned with your brand colors and aspect ratio. For campaigns larger than 10 posts, you can approve batch generation (for example, Week 1 first).
-4. **Download your calendar in Phase 4**: Gemini presents the complete 9-column calendar as a Markdown table right in chat and provides a downloadable UTF-8 `.csv` file (`content-calendar-[business-slug].csv`) with matching rows ready for spreadsheets or scheduling tools.
+4. **Download your deliverables bundle in Phase 4**: Gemini presents a 10-column Markdown preview table in chat (including exact `Scheduled Time` and local time zone) and generates three downloadable files:
+   - `captions.docx`: Clean Word document (also opens in Google Docs) containing every post's schedule, caption, CTA, hashtags, visual filename, and image prompt.
+   - `calendar.xlsx`: Formatted Excel workbook with the full 10-column schedule (including `Scheduled Time`), wrapped text, frozen headers, auto-filters, and an optional `Campaign Summary` tab.
+   - `posts.zip`: Organized archive bundling `captions.docx`, `calendar.xlsx`, and a `posts/` folder containing each slot's `post.txt` (UTF-8) and generated image file.
+
+Note on file generation: Creating real `.docx`, `.xlsx`, `.zip`, and image files requires an environment with file execution and image generation tools. In text-only environments, Gemini notes the limitation honestly and supplies clean copy-pasteable content (including a UTF-8 CSV fallback for `calendar.xlsx`).
 
 ---
 
@@ -100,7 +105,8 @@ All built-in rules can be customized per session simply by stating your preferen
 | Typography and logo placement | Follow user-provided font direction and logo placement rules | Say: "Use clean modern sans-serif titles and place the uploaded logo in the top-right corner with generous padding." |
 | Target social media platforms | Asked during Phase 1 (none assumed) | Name them upfront, such as: "Target Instagram, Facebook, and WhatsApp Status only." |
 | Campaign time period and cadence | Asked during Phase 1 (none assumed) | Specify dates, such as: "Plan a 14-day campaign from January 5 to January 18 with 5 posts per week." |
-| Calendar export format | Both Markdown table and downloadable `.csv` file | Say: "Export only the CSV file" or "Give me only the Markdown table in chat." |
+| Export deliverables | Markdown preview table plus `captions.docx`, `calendar.xlsx` (with `Scheduled Time`), and `posts.zip` | Say: "Also include a CSV file", "Export only `calendar.xlsx`", or "Skip `posts.zip`." |
+| Publishing time zone and hours | Confirmed during Phase 1 and assigned in Phase 2 (for `Scheduled Time`) | Specify directly, such as: "Schedule all posts in IST (+05:30) between 9:00 AM and 7:00 PM." |
 | Tone of voice | Matched to brand and audience in Phase 1 | Specify your voice, such as: "Keep copy warm, concise, and neighborhood-friendly, never pushy." |
 | Visual aspect ratios | Platform defaults (`4:5` feed, `1:1` square, `9:16` stories/reels, `16:9` landscape) | Specify preferences, such as: "Generate all static posts in `1:1` square format." |
 | Sinhala text inside images | Clean visuals with minimal text; full Sinhala copy placed in captions | Say: "Keep all generated images text-free except our logo" or request short English overlay text. |
@@ -136,10 +142,10 @@ Here is a quick overview:
 - Business name and type: [for example, Ceylon Brew Cafe, specialty coffee and bakery in Colombo]
 - Objective: [for example, increase weekend walk-in customers and takeaway pre-orders]
 - Target platforms: [for example, Instagram and Facebook]
-- Campaign period: [for example, 14 days from January 5 to January 18]
+- Campaign period and time zone: [for example, 14 days from January 5 to January 18, Asia/Colombo IST (+05:30)]
 - Brand colors: [for example, dark espresso #2C1A1D, warm cream #F5EDE4, and sage green #6B8E6E]
 - Logo rule: [for example, place the attached logo in the top-right corner with clear margin]
-- Preferences: [Keep default no emojis and no em dashes. Write bilingual English and Sinhala captions. Export both the Markdown table and CSV file.]
+- Preferences: [Keep default no emojis and no em dashes. Write bilingual English and Sinhala captions. Deliver the default bundle: Markdown table preview, captions.docx, calendar.xlsx with Scheduled Time, and posts.zip.]
 
 Please analyze the attached materials first, then start the Phase 1 interview with 2 to 3 focused questions.
 ```
@@ -150,6 +156,7 @@ Please analyze the attached materials first, then start the Phase 1 interview wi
 
 - **Skill does not trigger automatically**: Invoke it directly with `/` or `@run-social-media-campaign`, and confirm it is toggled on under `Menu > Customize > Skills`.
 - **Upload fails on `.zip`**: Make sure `SKILL.md` sits at the root of the archive (not nested several extra folders deep), total size is under 100 MB, there are no `.DS_Store` or `__MACOSX` hidden files, and try uploading the uncompressed folder instead.
-- **Sinhala text looks garbled in Excel**: Gemini exports UTF-8 CSV files. If Excel displays garbled characters on double-click, use **Data > Get Data > From File > From Text/CSV**, choose **65001: Unicode (UTF-8)**, and load the file, or import it directly into Google Sheets.
+- **Sinhala text looks garbled in spreadsheets or Word**: `calendar.xlsx`, `captions.docx`, and `post.txt` use UTF-8/Unicode formatting. Install or select a Sinhala-capable font (such as Noto Sans Sinhala or Nirmala UI) if squares appear in Excel or Word. If using a fallback `.csv` file in Excel, use **Data > Get Data > From File > From Text/CSV**, choose **65001: Unicode (UTF-8)**, and load the file (or import directly into Google Sheets).
+- **Files could not be created as downloads**: Real `.docx`, `.xlsx`, `.zip`, and `.png` downloads require an environment with code/file execution and image generation enabled (such as Gemini Apps web with tools active). In text-only sessions, Gemini will tell you explicitly and supply clean Markdown/CSV fallbacks instead.
 - **Missing or wrong image aspect ratio**: State the target format explicitly (for example, `4:5` Instagram feed or `9:16` Story cover) and re-run just that slot while keeping the rest of the calendar unchanged.
 - **Too many questions at once**: Remind Gemini to stay in Phase 1 mode and ask only 2 to 3 focused questions per turn.

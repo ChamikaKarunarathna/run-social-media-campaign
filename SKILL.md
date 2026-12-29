@@ -1,6 +1,6 @@
 ---
 name: run-social-media-campaign
-description: Analyzes any business, conducts a multi-turn discovery interview capturing goals and audience behavior drivers, builds a goal-aligned marketing plan with behavioral rationales, generates captions, attention plans, color psychology mappings, archetype-routed narrative image prompts, structured prompt metadata, and visuals when available, and exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV calendars. Supports English and Sinhala with no emojis or em dashes by default. Use when a user asks to plan a social media campaign, build a content calendar with posting times, craft modern visual prompts and brand assets, apply color psychology or behavioral messaging, or draft English or Sinhala promotional posts.
+description: Analyzes any business, conducts a multi-turn discovery interview capturing goals and audience behavior drivers, builds a goal-aligned marketing plan with behavioral rationales, generates captions, attention plans, color psychology mappings, archetype-routed narrative image prompts, structured prompt metadata, and visuals when available, and exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV calendars. Supports English and Sinhala with sparing, appropriate caption emojis and no em dashes by default. Use when a user asks to plan a social media campaign, build a content calendar with posting times, craft modern visual prompts and brand assets, apply color psychology or behavioral messaging, or draft English or Sinhala promotional posts.
 ---
 
 # Run Social Media Campaign
@@ -27,7 +27,7 @@ Apply these defaults unless the user overrides them in chat for the current sess
 
 | Preference | Default Value | Override Behavior |
 | --- | --- | --- |
-| Emojis | Disabled (no emojis anywhere) | Allow emojis only if explicitly requested. |
+| Emojis | Sparing in social media captions (1 to 3 relevant emojis where appropriate for brand and platform; avoid clutter and keep headings, tables, prompts, and metadata emoji-free) | Say "No emojis anywhere" for strict formal copy, or specify a custom per-platform limit. |
 | Em dashes | Disabled (no em dashes or en dashes; use commas, colons, parentheses, or full stops) | Keep disabled unless explicitly requested. |
 | Language | English | Switch to Sinhala or bilingual English and Sinhala when requested. |
 | Brand identity | Follow user-provided brand color palette (exact hex codes), typography direction, and logo placement rules | If missing, propose a palette in Phase 1 and confirm before Phase 3. |
@@ -115,7 +115,7 @@ After plan approval, generate one complete, ready-to-publish entry for every sch
 
 ### Copy, Attention, and Language Rules
 
-- Enforce active punctuation defaults in every caption, headline, hook, and text overlay: **no emojis and no em dashes**. Use commas, colons, parentheses, and full stops.
+- Enforce active punctuation and emoji defaults: **no em dashes or en dashes** in any copy, headline, hook, text overlay, document, or table (use commas, colons, parentheses, and full stops). In **social media captions**, sparing and relevant emojis are allowed where appropriate for the brand voice and platform (typically 1 to 3 per caption, never excessive or cluttered, and kept out of headings, structured metadata, YAML blocks, and image prompts unless requested).
 - Keep copy platform-native and scannable: lead with the core benefit or tension in line one, write short paragraphs, and match reading level to the target audience.
 - Use **one single-minded CTA** per post with verified contact or link details, or an explicit placeholder (`[Insert Link]`, `[Insert Phone Number]`) when omitted.
 - Include 3 to 8 relevant hashtags per post (adjusted to platform norms).
@@ -179,7 +179,7 @@ Use this exact structure for every scheduled slot:
 [1 to 2 lines noting the inferred composition pattern from the goal or attached reference images and how it was tailored to this brand.]
 
 **Caption:**
-[Platform-tailored post copy with clear CTA. No emojis or em dashes unless overridden.]
+[Platform-tailored post copy with clear CTA. Sparing, appropriate emojis only (typically 1 to 3 per caption); no em dashes unless overridden.]
 
 **Call to Action:**
 [Single concise CTA]
@@ -295,6 +295,6 @@ posts.zip
 - Making pseudoscientific color psychology claims instead of practical heuristics grounded in contrast, culture, and brand recognition.
 - Overriding the user's brand palette with generic color psychology picks, or ignoring logo proportions and colorblind-safe cues.
 - Writing prompts only and skipping actual image generation when an image generation tool is available.
-- Letting emojis or em dashes slip into captions, hooks, headlines, prompts, documents, or tables under default rules.
+- Overusing emojis in captions (keep them sparing and appropriate, typically 1 to 3 per caption, and out of prompts, headings, and metadata), or letting em dashes slip into any output under default rules.
 - Delivering only one export format instead of the full bundle (Markdown preview, `captions.docx`, `calendar.xlsx`, `posts.zip`, plus `.csv` when requested) or omitting `Scheduled Time` and `Visual Archetype`.
 - Creating fake binary `.docx`, `.xlsx`, `.png`, or `.zip` files when tools are unavailable, or ignoring UTF-8/Sinhala font safety and clean English-only image text rules.

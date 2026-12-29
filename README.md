@@ -11,7 +11,7 @@ The `run-social-media-campaign` skill runs a four-phase social media campaign wo
 3. **Behavioral Messaging, Modern Visual Architecture, and Generation**: Routes every slot to a niche visual archetype following the One Idea Principle, applies Content Remix and Pattern Match against your goal or reference images, documents attention mechanics and 60/30/10 color psychology with accessibility checks, and writes cohesive narrative image prompts paired with compact metadata blocks and actual generated images (when an image tool is available).
 4. **Downloadable Content Calendar and Deliverables Bundle**: Outputs a Markdown preview table in chat (10 core columns plus 4 optional tracking columns: `Behavioral Trigger`, `Color Role/Palette`, `Hook Angle`, and `Visual Archetype`), `captions.docx`, `calendar.xlsx` (including exact `Scheduled Time`), `posts.zip` bundling all post folders and assets, and an optional UTF-8 `.csv` export when requested.
 
-Modular preset files inside `references/` keep context lean so Gemini loads only the design module, prompt blueprint, or heuristic table needed for the current task. Built-in defaults keep copy clean (no emojis and no em dashes), default to English (with Sinhala and bilingual support available), and keep your brand color palette and logo rules primary.
+Modular preset files inside `references/` keep context lean so Gemini loads only the design module, prompt blueprint, or heuristic table needed for the current task. Built-in defaults keep copy clean (sparing, appropriate emojis in social media captions only and no em dashes), default to English (with Sinhala and bilingual support available), and keep your brand color palette and logo rules primary.
 
 ### Official Reference Specifications
 
@@ -124,7 +124,7 @@ State any override in your opening prompt or during Phase 1. Built-in defaults r
 
 | Preference | Default Value | How to Override in Chat |
 | --- | --- | --- |
-| Emoji usage | Disabled (no emojis) | Say: "Allow up to 2 relevant emojis per Instagram caption." |
+| Emoji usage | Sparing in social media captions (1 to 3 relevant emojis where appropriate; none in headings, prompts, or metadata) | Say: "No emojis anywhere" for strict formal copy, or "Max 1 emoji per LinkedIn post." |
 | Punctuation style (em dashes) | Disabled (no em dashes or en dashes; commas and full stops only) | Say: "Em dashes are fine for this campaign." |
 | Language selection | English | Say: "Write all captions in Sinhala" or "Provide bilingual English and Sinhala captions." |
 | Brand color palette and precedence | User hex codes and uploaded logo take precedence over generic color cues (60/30/10 balance inside brand palette first) | Share hex codes: "Use background `#F5EDE4`, primary `#2C1A1D`, and accent `#6B8E6E` strictly." |
@@ -170,7 +170,7 @@ Here is a quick overview:
 - Campaign period and time zone: [for example, 14 days from January 5 to January 18, Asia/Colombo IST (+05:30)]
 - Brand colors: [for example, background #F5EDE4, primary #2C1A1D, accent #6B8E6E]
 - Logo rule: [for example, place the attached logo in the top-right corner with clear padding]
-- Preferences: [Keep default no emojis and no em dashes. Write bilingual English and Sinhala captions. Use modern visual archetypes with narrative prompts and metadata. Include all 4 optional tracking columns. Deliver Markdown table, captions.docx, calendar.xlsx with Scheduled Time, posts.zip, and CSV.]
+- Preferences: [Keep default sparing caption emojis and no em dashes. Write bilingual English and Sinhala captions. Use modern visual archetypes with narrative prompts and metadata. Include all 4 optional tracking columns. Deliver Markdown table, captions.docx, calendar.xlsx with Scheduled Time, posts.zip, and CSV.]
 
 Please analyze the attached materials first, then start the Phase 1 interview with 2 to 3 focused questions.
 ```

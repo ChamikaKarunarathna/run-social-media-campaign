@@ -34,7 +34,8 @@ Apply these defaults unless the user overrides them in chat for the current sess
 | Em dashes | Disabled (no em dashes or en dashes; use commas, colons, parentheses, or full stops) | Keep disabled unless explicitly requested. |
 | Language | English | Switch to Sinhala or bilingual English and Sinhala when requested. |
 | Brand identity | Follow user-provided brand color palette (exact hex codes), typography direction, logo placement rules, and any filled `references/brand-profile.md` / `voice.md` | If missing, propose a palette in Phase 1 and confirm before Phase 3. |
-| Copywriting frameworks and scorer | Pick one named framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) per post, avoid AI filler phrases, and run the 10-point Pre-Publish Post Scorer | Specify a preferred framework or minimum score threshold if desired. |
+| Copywriting frameworks and scorer | Pick one named framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) per post and run the 10-point Pre-Publish Post Scorer | Specify a preferred framework or minimum score threshold if desired. |
+| Anti-AI-Slop Banned Phrase Guard | Enabled (scans captions, hook variants, pinned comments, carousel slides, and video scripts against default banned cliches, buzzwords, AI structural tics, plus any custom `Banned Words` in `brand-profile.md`) | Add custom banned words or allow a phrase if it is authentic to the brand's own sample posts. |
 | Ongoing campaign extras | Include Pinned Comment per post and 2 to 3 hook variants for priority/promo slots; offer Content Matrix mode for 14 to 30 day plans | Say "Skip pinned comments", "One hook only", or "Start with a Content Matrix." |
 | Behavioral analysis | Included (motivation, friction, trust signals, decision triggers, cultural context) | Narrow or simplify if requested. |
 | Color psychology and accessibility | Included with brand-palette precedence, contrast checks, and colorblind-safe pairing cues | Adjust mood targets or restrict to strict neutral/brand-only tones if requested. |
@@ -128,7 +129,8 @@ After plan approval, generate one complete, ready-to-publish entry for every sch
 ### Copy, Attention, and Language Rules
 
 - Enforce active punctuation and emoji defaults: **no em dashes or en dashes** in any copy, headline, hook, text overlay, document, or table (use commas, colons, parentheses, and full stops). In **social media captions**, sparing and relevant emojis are allowed where appropriate for the brand voice and platform (typically 1 to 3 per caption, never excessive or cluttered, and kept out of headings, structured metadata, YAML blocks, and image prompts unless requested).
-- Pick one named **copywriting framework** per slot (`PAS`, `AIDA`, `BAB`, `STAR`, or `Two-Line Contrast Hook`; see `references/copy-frameworks.md` if present) and avoid generic AI filler phrases (for example, "In today's fast-paced world", "Game-changer", "Unlock your potential", "Elevate your brand").
+- Pick one named **copywriting framework** per slot (`PAS`, `AIDA`, `BAB`, `STAR`, or `Two-Line Contrast Hook`; see `references/copy-frameworks.md` if present).
+- **Anti-AI-Slop Banned Phrase Guard**: Before scoring, scan every caption, hook variant, pinned comment, carousel slide, and video script against the default banned phrases and AI structural tics in `references/copy-frameworks.md` (plus any custom `Banned Words / Phrases` from the user or `references/brand-profile.md`). Replace hits with concrete, verified details and plain conversational phrasing.
 - Keep copy platform-native and scannable: lead with the core benefit or tension in line one, write short paragraphs, and match reading level to the target audience.
 - Use **one single-minded CTA** per post with verified contact or link details, or an explicit placeholder (`[Insert Link]`, `[Insert Phone Number]`) when omitted.
 - Include 3 to 8 relevant hashtags per post (adjusted to platform norms).
@@ -360,7 +362,7 @@ Trigger when the user returns with exported metrics (pasted table, CSV, or updat
 - Skipping the 10-point Pre-Publish Post Score or exporting drafts scoring below 8/10 without tightening them first.
 - Copy-pasting identical text across platforms during Repurposing Mode instead of writing platform-native adaptations.
 - Claiming statistical certainty from tiny post counts (4 to 10 posts) or fabricating missing metrics during Phase 5 performance reviews.
-- Using generic AI filler phrases ("game-changer", "in today's fast-paced world", "elevate your brand") instead of natural brand voice grounded in a copywriting framework.
+- Using generic AI filler phrases ("game-changer", "in today's fast-paced world", "elevate your brand", "it's not just X, it's Y") or ignoring custom `Banned Words` from the user or brand profile.
 - Writing static single-image captions for carousel or Reels/TikTok slots instead of using the slide-by-slide or short-form video script templates.
 - Overusing emojis in captions (keep them sparing and appropriate, typically 1 to 3 per caption, and out of prompts, headings, and metadata), or letting em dashes slip into any output under default rules.
 - Delivering only one export format instead of the full bundle (Markdown preview, `captions.docx`, `calendar.xlsx`, `posts.zip`, plus `.csv` when requested) or omitting `Scheduled Time` and `Visual Archetype`.

@@ -1,5 +1,7 @@
 # User Guide: `run-social-media-campaign`
 
+Live Guide and Overview: https://run-social-media-campaign-skill.vercel.app/
+
 This guide explains how to install, update, activate, customize, and get the best results from the `run-social-media-campaign` skill in Google Gemini Apps and Gemini CLI.
 
 ## 1. What This Skill Does
@@ -132,7 +134,8 @@ State any override in your opening prompt or during Phase 1. Built-in defaults r
 | Brand color palette and precedence | User hex codes and uploaded logo take precedence over generic color cues (60/30/10 balance inside brand palette first) | Share hex codes: "Use background `#F5EDE4`, primary `#2C1A1D`, and accent `#6B8E6E` strictly." |
 | Color psychology and accessibility | Practical heuristics with contrast checks (target AA `4.5:1` / `3:1`) and colorblind-safe pairing cues | Say: "Keep all graphics monochrome using `#111111` and `#FFFFFF` only." |
 | Visual archetypes and One Idea Principle | Auto-routed by goal across the 6 niche design modules | Say: "Use only Minimalist and Editorial archetypes for this launch." |
-| Copywriting frameworks and scorer | Picks one framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook), guards against AI filler phrases, and runs the 10-point Pre-Publish Post Scorer (revises drafts below 8/10) | Say: "Use `PAS` for all pain-point posts" or "Flag any draft below 9/10." |
+| Copywriting frameworks and scorer | Picks one framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) and runs the 10-point Pre-Publish Post Scorer (revises drafts below 8/10) | Say: "Use `PAS` for all pain-point posts" or "Flag any draft below 9/10." |
+| Anti-AI-Slop Banned Phrase Guard | Enabled (blocks cliche openers, hype buzzwords, fake urgency, empty superlatives, and AI structural tics across captions, hooks, comments, and scripts; merges custom `Banned Words` from `brand-profile.md`) | Add brand-specific words to ban, such as: "Ban the words affordable, luxury, and curated." |
 | Carousel and video scripts | Uses slide-by-slide scripts for carousels and timed hook/beat scripts for Reels, TikTok, and Shorts | Specify slide count or duration (for example, "5-slide carousel" or "20-second Reel"). |
 | Pinned comments and hook variants | Includes a Pinned Comment per post and 2 to 3 hook variants for priority/promo slots | Say: "Skip pinned comments" or "Provide one hook per post only." |
 | Content Matrix and repurposing | Optional Pillars x Formats matrix in Phase 2; paste one existing asset to trigger Repurposing Mode | Say: "Start with a 20-idea Content Matrix" or "Repurpose this blog post across LinkedIn, Instagram, and WhatsApp." |

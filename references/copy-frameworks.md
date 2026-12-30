@@ -25,13 +25,17 @@ Load this lightweight reference during Phase 3 when structuring captions, carous
 - Write **conversational, human phrasing** rather than stiff corporate filler.
 - For **Sinhala or bilingual** captions, preserve the framework's *logic* (hook, friction/value, CTA) rather than translating English idioms word for word.
 
-## 4. Anti-AI-Slop Guard (Avoid Generic Filler)
+## 4. Anti-AI-Slop Banned Phrase Guard
 
-Avoid these overused filler phrases unless they genuinely reflect the user's own brand sample posts:
-- "In today's fast-paced world"
-- "Game-changer" or "revolutionary"
-- "Unlock your potential" or "take it to the next level"
-- "Elevate your brand" or "curated experience" (when ungrounded)
-- "Dive deep into" or "without further ado"
-- "Wait no more" or stacked exclamation marks (`!!!`)
-- Empty hype superlatives ("best ever", "unmatched", "number one") without verified proof
+Scan every caption, hook variant, pinned comment, carousel slide, and video script before running the 10-point Pre-Publish Post Score. Replace any banned phrase unless it appears verbatim in the user's own `references/brand-profile.md` favorite phrasing or explicit override.
+
+| Category | Banned Default Phrases / Patterns | Write This Instead |
+| --- | --- | --- |
+| **Cliche Openers** | "In today's fast-paced world", "Without further ado", "Ever wondered...", "Let's dive in", "Dive deep into", "Picture this:" | Open directly with a concrete customer moment, verified fact, or plain product benefit. |
+| **Hype Buzzwords** | "Game-changer", "Revolutionary", "Seamless", "Unlock your potential", "Take it to the next level", "Elevate your brand", "Next-level", "Supercharge" | Name what actually changes using plain verbs and real specs (time saved, ingredients, process). |
+| **Empty Superlatives** | "Best ever", "Unmatched", "Number one", "World-class", "Must-have", "You won't want to miss" | Cite verified proof points, real reviews supplied by the user, or specific tangible traits. |
+| **Fake Urgency / Filler** | "Wait no more", "Act now before it's gone forever", "Hurry, limited time only" (when unverified) | State real dates, day restrictions, or actual batch limits supplied by the user. |
+| **AI Structural Tics** | Repeated "It's not just X, it's Y", "Here's why that matters:", "The best part?", "Pro tip:", stacked exclamation marks (`!!!`) | Write varied, natural sentences suited to the brand's actual reading level and tone. |
+| **Stiff Sinhala / Bilingual Filler** | Literal word-for-word English cliche translations or overly robotic news-anchor phrasing | Write short, everyday conversational Sinhala phrasing matching how local customers actually speak. |
+
+Custom override rule: Merge any extra banned words listed inside the user's chat prompt or `references/brand-profile.md` (`Banned Words / Phrases`) into this guard for the session.

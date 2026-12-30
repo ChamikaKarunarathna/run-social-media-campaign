@@ -1,6 +1,6 @@
 ---
 name: run-social-media-campaign
-description: Analyzes any business, conducts a multi-turn discovery interview capturing goals and audience behavior drivers, builds a goal-aligned marketing plan with behavioral rationales, generates captions, attention plans, color psychology mappings, archetype-routed narrative image prompts, structured prompt metadata, and visuals when available, and exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV calendars. Supports English and Sinhala with sparing, appropriate caption emojis and no em dashes by default. Use when a user asks to plan a social media campaign, build a content calendar with posting times, craft modern visual prompts and brand assets, apply color psychology or behavioral messaging, or draft English or Sinhala promotional posts.
+description: Analyzes any business, reads optional brand voice profiles, runs a multi-turn discovery interview, builds marketing plans with optional Content Matrix ideation, repurposes existing assets across platforms, generates framework-backed captions, hook variants, pinned comments, carousel and video scripts, post scores, narrative image prompts, and visuals when available, exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV, and runs optional post-campaign reviews. Supports English and Sinhala with sparing caption emojis and no em dashes. Use when asked to plan campaigns, build content calendars, repurpose content, script carousels or Reels, review post metrics, or draft English or Sinhala promotional posts.
 ---
 
 # Run Social Media Campaign
@@ -11,9 +11,12 @@ Follow this four-phase workflow to analyze a business, capture audience behavior
 
 - **Progress tracking**: Display and update the checklist below at each phase transition.
 - **Selective reference loading**: Load only the specific file needed in `references/` for the current step (do not dump entire reference files into chat):
+  - `references/brand-profile-template.md` (or a user-filled `references/brand-profile.md` / `references/voice.md`) during Phase 1 to reuse persistent brand voice and skip redundant questions.
   - `references/color-and-behavior-heuristics.md` when framing Phase 1/2 behavioral rationales or Phase 3 color/accessibility notes.
+  - `references/copy-frameworks.md` when selecting a copywriting framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) and checking anti-cliche phrasing in Phase 3.
   - `references/visual-archetypes.md` when selecting a visual archetype or niche design module in Phase 2/3.
   - `references/narrative-prompt-blueprint.md` when remixing patterns, referencing attached images, or assembling Phase 3 narrative prompts.
+  - `references/ongoing-campaign-workflows.md` when running Content Matrix ideation, Cross-Platform Repurposing mode, or optional Phase 5 post-campaign performance analysis.
   - If a reference file is absent (for example, standalone `SKILL.md` upload), apply the compact inline rules in this file seamlessly.
 - **No guessing**: Never invent prices, discounts, product specs, launch dates, brand colors, locations, contact details, or audience survey stats. Stop and ask when required data is missing.
 - **Evidence-grounded heuristics**: Treat color psychology and behavioral principles as practical heuristics, not rigid universal laws. Never cite invented statistics or promise guaranteed conversion lifts from any color or trigger.
@@ -30,7 +33,10 @@ Apply these defaults unless the user overrides them in chat for the current sess
 | Emojis | Sparing in social media captions (1 to 3 relevant emojis where appropriate for brand and platform; avoid clutter and keep headings, tables, prompts, and metadata emoji-free) | Say "No emojis anywhere" for strict formal copy, or specify a custom per-platform limit. |
 | Em dashes | Disabled (no em dashes or en dashes; use commas, colons, parentheses, or full stops) | Keep disabled unless explicitly requested. |
 | Language | English | Switch to Sinhala or bilingual English and Sinhala when requested. |
-| Brand identity | Follow user-provided brand color palette (exact hex codes), typography direction, and logo placement rules | If missing, propose a palette in Phase 1 and confirm before Phase 3. |
+| Brand identity | Follow user-provided brand color palette (exact hex codes), typography direction, logo placement rules, and any filled `references/brand-profile.md` / `voice.md` | If missing, propose a palette in Phase 1 and confirm before Phase 3. |
+| Copywriting frameworks and scorer | Pick one named framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) per post and run the 10-point Pre-Publish Post Scorer | Specify a preferred framework or minimum score threshold if desired. |
+| Anti-AI-Slop Banned Phrase Guard | Enabled (scans captions, hook variants, pinned comments, carousel slides, and video scripts against default banned cliches, buzzwords, AI structural tics, plus any custom `Banned Words` in `brand-profile.md`) | Add custom banned words or allow a phrase if it is authentic to the brand's own sample posts. |
+| Ongoing campaign extras | Include Pinned Comment per post and 2 to 3 hook variants for priority/promo slots; offer Content Matrix mode for 14 to 30 day plans | Say "Skip pinned comments", "One hook only", or "Start with a Content Matrix." |
 | Behavioral analysis | Included (motivation, friction, trust signals, decision triggers, cultural context) | Narrow or simplify if requested. |
 | Color psychology and accessibility | Included with brand-palette precedence, contrast checks, and colorblind-safe pairing cues | Adjust mood targets or restrict to strict neutral/brand-only tones if requested. |
 | Visual prompt architecture | One Idea Principle, archetype routing, Content Remix/Pattern Match, narrative prompts, compact metadata block, and anti-pattern guards | Force a single archetype (for example, Minimalist only) if requested. |
@@ -46,15 +52,20 @@ Copy and update this checklist at the start of each phase:
 [ ] Step 2: Run multi-turn discovery interview (2 to 3 questions per turn, including behavioral drivers)
 [ ] Step 3: Present discovery summary and get user confirmation
 [ ] Step 4: Build goal-aligned marketing plan with behavioral rationales and visual archetypes; get approval
-[ ] Step 5: Generate copy, attention plan, color mapping, remix/archetype narrative prompt, metadata, and visuals
+[ ] Step 5: Generate copy, scripts (carousel/video if scheduled), post score, color mapping, prompts, and visuals
 [ ] Step 6: Export Markdown table, captions.docx, calendar.xlsx (with Scheduled Time), posts.zip, and optional CSV
+[ ] Step 7 (Optional): Analyze post-campaign performance metrics and plan next-cycle adjustments
 ```
+
+### Shortcut Entry: Cross-Platform Content Repurposing Mode
+
+If the user pastes or attaches **one existing source asset** (post, blog, newsletter, brochure, or video transcript) and asks to repurpose it across channels, load `references/ongoing-campaign-workflows.md` (if present), reuse any filled `references/brand-profile.md`, summarize the core One Idea and verified facts, ask only 2 to 3 quick missing questions (platforms, language/tone, deliverables), then generate platform-native adaptations directly through Phase 3 and Phase 4 without running a full multi-turn campaign interview.
 
 ---
 
 ## Phase 1: Business Analysis and Multi-Turn Interview
 
-1. **Analyze inputs first**: Review any business description, website text, menu, product catalog, past posts, logo, brand guidelines, or reference photos supplied by the user (or inside `references/` and `assets/`). Summarize 3 to 5 verified facts before asking your first questions. Do not re-ask questions already answered by those inputs.
+1. **Analyze inputs and brand profile first**: Review any filled `references/brand-profile.md` or `references/voice.md`, business description, website text, menu, product catalog, past posts, logo, brand guidelines, or reference photos supplied by the user (or inside `references/` and `assets/`). Summarize 3 to 5 verified facts before asking your first questions. Skip any interview questions already answered by those files and ask only what is new for this campaign.
 2. **Interview in focused turns**: Ask **2 to 3 focused questions per turn**. Wait for answers before sending the next turn. Cover any missing items across these seven areas:
    - **Business objectives**: Primary goal (brand awareness, leads, bookings, store visits, online sales, or follower growth) and any numeric target.
    - **Target audience demographics**: Location, age or role segment, buying capacity, and preferred channels.
@@ -107,6 +118,8 @@ After confirmation, produce a concise, actionable plan tailored to the stated go
 
 End Phase 2 by asking the user to approve the plan (or request edits) before generating posts and images.
 
+**Optional Content Matrix Ideation (14 to 30 day campaigns or on request)**: If helpful before locking slots, load `references/ongoing-campaign-workflows.md` and present a quick Pillars x Formats matrix (`Tutorial`, `Story`, `Myth vs. Fact`, `Social Proof`, `Product Demo`, `Direct Offer`) with 12 to 24 concise ideas so the user can choose favorites first.
+
 ---
 
 ## Phase 3: Social Media Content, Visual Architecture, and Generation
@@ -116,6 +129,8 @@ After plan approval, generate one complete, ready-to-publish entry for every sch
 ### Copy, Attention, and Language Rules
 
 - Enforce active punctuation and emoji defaults: **no em dashes or en dashes** in any copy, headline, hook, text overlay, document, or table (use commas, colons, parentheses, and full stops). In **social media captions**, sparing and relevant emojis are allowed where appropriate for the brand voice and platform (typically 1 to 3 per caption, never excessive or cluttered, and kept out of headings, structured metadata, YAML blocks, and image prompts unless requested).
+- Pick one named **copywriting framework** per slot (`PAS`, `AIDA`, `BAB`, `STAR`, or `Two-Line Contrast Hook`; see `references/copy-frameworks.md` if present).
+- **Anti-AI-Slop Banned Phrase Guard**: Before scoring, scan every caption, hook variant, pinned comment, carousel slide, and video script against the default banned phrases and AI structural tics in `references/copy-frameworks.md` (plus any custom `Banned Words / Phrases` from the user or `references/brand-profile.md`). Replace hits with concrete, verified details and plain conversational phrasing.
 - Keep copy platform-native and scannable: lead with the core benefit or tension in line one, write short paragraphs, and match reading level to the target audience.
 - Use **one single-minded CTA** per post with verified contact or link details, or an explicit placeholder (`[Insert Link]`, `[Insert Phone Number]`) when omitted.
 - Include 3 to 8 relevant hashtags per post (adjusted to platform norms).
@@ -162,6 +177,7 @@ Use this exact structure for every scheduled slot:
 - **Visual Reference / File**: [Filename, e.g., slot-01-instagram-feed.png]
 
 **Attention and Message Delivery Plan:**
+- **Copywriting Framework**: [PAS | AIDA | BAB | STAR | Two-Line Contrast Hook]
 - **Hook Type / Angle**: [Problem-solution, curiosity gap, social proof, contrast, or direct offer]
 - **Behavioral Trigger**: [Practical trigger such as clarity, convenience, social proof, or genuine scarcity]
 - **Curiosity or Contrast Mechanism**: [What earns the pause in line one or thumbnail view]
@@ -187,6 +203,15 @@ Use this exact structure for every scheduled slot:
 **Hashtags:**
 [Relevant hashtags]
 
+**Pinned Comment (Optional First Comment):**
+[Concise first-comment prompt such as a quick FAQ note, WhatsApp inquiry line, or clean link placement when captions avoid links. Keep aligned with active emoji/punctuation rules.]
+
+**Multi-Variant Hook Options (Priority / Promo / Launch Slots):**
+- Option A ([Angle, e.g., Clarity]): [Short opening line]
+- Option B ([Angle, e.g., Contrast]): [Short opening line]
+- Option C ([Angle, e.g., Social proof or scarcity]): [Short opening line]
+[Mark the selected default hook used in the Caption above; omit on minor routine slots if concise output is preferred.]
+
 **Prompt Component Metadata:**
 ```yaml
 archetype: [Selected archetype]
@@ -208,6 +233,35 @@ aspect_ratio: [Ratio]
 
 **Generated Image:**
 [Attach or embed the actual image produced by the image generation tool. If unavailable in this environment, note the limitation explicitly.]
+
+**Pre-Publish Post Score (10-Point Rubric):**
+[Score X/10 across: 1 scroll-stopping line 1, 2 clear One Idea, 3 friction/motivation addressed, 4 verified factual grounding, 5 single-minded CTA, 6 brand voice and no AI-slop filler, 7 reading-level clarity, 8 emoji/punctuation compliance, 9 contrast and accessibility check, 10 natural language/Sinhala flow. If score is below 8/10, revise the draft and re-score before Phase 4 export.]
+```
+
+### Additional Format Templates (When Scheduled)
+
+#### Carousel Slide-by-Slide Script Template (Use for Carousel Slots)
+
+Keep one idea per slide, consistent aspect ratio (`4:5` or `1:1`), and consistent 60/30/10 brand palette continuity across all slides:
+
+```markdown
+**Carousel Slide Script ([N] Slides, Consistent [4:5 | 1:1]):**
+- **Slide 1 (Hook Cover)**: [Headline under 10 words] | Visual cue: [Hero anchor, swipe prompt, brand mark]
+- **Slide 2 to [N-1] (One Point per Slide)**: [Short headline] + [1 concise supporting line] | Visual cue: [Grid/icon/photo detail with 20 to 30% open space]
+- **Slide [N] (CTA Slide)**: [Single-minded CTA and contact/link or placeholder] | Visual cue: [Clean accent pill + logo lock]
+```
+
+#### Short-Form Video / Reels Script Template (Use for Reels, TikTok, or YouTube Shorts)
+
+```markdown
+**Short-Form Video Script ([Duration, e.g., 15 to 30 sec], 9:16):**
+- **0 to 3 sec (Visual + Spoken Hook)**: [First frame motion/subject] | Spoken: [Short hook line] | On-screen text: [Minimal high-contrast label]
+- **3 to [End-4] sec (Paced Beats)**:
+  - Beat 1: [Visual/B-roll cue] | Spoken: [Line] | On-screen text: [Cue]
+  - Beat 2: [Visual/B-roll cue] | Spoken: [Line] | On-screen text: [Cue]
+- **Closing Beat (Single-Minded CTA)**: [Final shot] | Spoken + text: [One clear action]
+- **Sinhala / Bilingual Spoken Note**: [Natural conversational phrasing and pacing; keep generated cover graphic text minimal/English-only if glyph distortion risk exists]
+- **9:16 Cover Frame**: [Include Prompt Component Metadata and Narrative Image Prompt above for the cover image]
 ```
 
 For large campaigns (more than 10 posts), ask whether the user prefers generating posts in batches (for example, Week 1 first) to review visual consistency and brand alignment before generating the rest.
@@ -239,7 +293,7 @@ Use the **10 core columns** in exact order, plus the **4 optional tracking colum
 
 2. **`captions.docx` (Downloadable Word Document)**: Generate a clean, ready-to-edit `.docx` file (compatible with Microsoft Word and Google Docs) containing:
    - Header block with business name, campaign dates, time zone, language, brand palette, and active defaults.
-   - One structured section per post ordered chronologically by `Date` and `Scheduled Time`, including schedule metadata, `Visual Archetype`, Attention Plan, Color Psychology and Accessibility Mapping, Content Remix note, full Caption (preserving `English:` and `Sinhala:` paragraph separation if bilingual), CTA, Hashtags, Prompt Metadata, and Narrative Image Prompt.
+   - One structured section per post ordered chronologically by `Date` and `Scheduled Time`, including schedule metadata, `Visual Archetype`, `Copywriting Framework`, Attention Plan, Color Psychology and Accessibility Mapping, Content Remix note, full Caption (preserving `English:` and `Sinhala:` paragraph separation if bilingual), Carousel or Video Script (when applicable), CTA, Hashtags, Pinned Comment, Multi-Variant Hook Options (for priority slots), Pre-Publish Post Score, Prompt Metadata, and Narrative Image Prompt.
    - Unicode-safe font support (such as Noto Sans Sinhala or Nirmala UI fallback when Sinhala text is included).
    - If `.docx` generation is unavailable in the current environment, state that clearly and output copy ready to paste into Word or Google Docs.
 
@@ -258,7 +312,7 @@ posts.zip
 |-- calendar.xlsx
 `-- posts/
     |-- slot-01-[platform]-[format]/
-    |   |-- post.txt            # Schedule, Archetype, Attention Plan, Color Mapping, Remix Note, Caption, CTA, Hashtags, Prompt Metadata, Narrative Prompt
+    |   |-- post.txt            # Schedule, Archetype, Framework, Attention Plan, Color Mapping, Remix Note, Caption, CTA, Hashtags, Pinned Comment, Hook Variants, Post Score, Prompt Metadata, Narrative Prompt
     |   `-- slot-01-*.png       # Generated image file (when image generation succeeded)
     `-- slot-02-[platform]-[format]/
         |-- post.txt
@@ -269,6 +323,16 @@ posts.zip
    - Save every `post.txt` in UTF-8 encoding and match filenames verbatim to `Visual Reference/File`.
    - Exclude hidden system files (`.DS_Store`, `__MACOSX`), temporary files, and fake placeholder images.
    - If `.zip` bundling is unavailable in the current environment, state that clearly and list each generated file individually.
+
+---
+
+## Optional Phase 5: Post-Campaign Performance Analysis Loop
+
+Trigger when the user returns with exported metrics (pasted table, CSV, or updated `calendar.xlsx`) after publishing. Load `references/ongoing-campaign-workflows.md` (if present) and:
+
+1. **Match metrics to metadata**: Join reach, impressions, engagement, saves, shares, link clicks, WhatsApp/DM inquiries, redemptions, or sales back to `Content Pillar`, `Platform`, `Post Format`, `Scheduled Time`, `Behavioral Trigger`, `Color Role/Palette`, `Hook Angle`, `Visual Archetype`, and `Copywriting Framework`.
+2. **Analyze honestly**: Rank top 3 and bottom 3 posts against the primary **campaign objective** (not vanity impressions alone). State sample-size limits clearly (small campaigns give directional hypotheses, not statistical proof) and never fabricate missing offline or click metrics.
+3. **Deliver Next-Cycle Recommendations**: Output 2 to 3 double-down actions, 1 to 2 adjust/pause hypotheses, 1 focused A/B test (for example, hook angle or publish time), and short bullet updates the user can save into `references/brand-profile.md`.
 
 ---
 
@@ -295,6 +359,11 @@ posts.zip
 - Making pseudoscientific color psychology claims instead of practical heuristics grounded in contrast, culture, and brand recognition.
 - Overriding the user's brand palette with generic color psychology picks, or ignoring logo proportions and colorblind-safe cues.
 - Writing prompts only and skipping actual image generation when an image generation tool is available.
+- Skipping the 10-point Pre-Publish Post Score or exporting drafts scoring below 8/10 without tightening them first.
+- Copy-pasting identical text across platforms during Repurposing Mode instead of writing platform-native adaptations.
+- Claiming statistical certainty from tiny post counts (4 to 10 posts) or fabricating missing metrics during Phase 5 performance reviews.
+- Using generic AI filler phrases ("game-changer", "in today's fast-paced world", "elevate your brand", "it's not just X, it's Y") or ignoring custom `Banned Words` from the user or brand profile.
+- Writing static single-image captions for carousel or Reels/TikTok slots instead of using the slide-by-slide or short-form video script templates.
 - Overusing emojis in captions (keep them sparing and appropriate, typically 1 to 3 per caption, and out of prompts, headings, and metadata), or letting em dashes slip into any output under default rules.
 - Delivering only one export format instead of the full bundle (Markdown preview, `captions.docx`, `calendar.xlsx`, `posts.zip`, plus `.csv` when requested) or omitting `Scheduled Time` and `Visual Archetype`.
 - Creating fake binary `.docx`, `.xlsx`, `.png`, or `.zip` files when tools are unavailable, or ignoring UTF-8/Sinhala font safety and clean English-only image text rules.

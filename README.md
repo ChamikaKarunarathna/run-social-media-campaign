@@ -2,7 +2,7 @@
 
 Live Guide and Overview: https://run-social-media-campaign-skill.vercel.app/
 
-This guide explains how to install, update, activate, customize, and get the best results from the `run-social-media-campaign` skill in Google Gemini Apps and Gemini CLI.
+This guide explains how to install, update, activate, customize, and get the best results from the `run-social-media-campaign` skill across **Google Gemini** (Gemini Apps and Gemini CLI), **Anthropic Claude** (Claude.ai, Claude Desktop, and Claude Code), and other **Agent Skills** compatible tools.
 
 ## 1. What This Skill Does
 
@@ -14,14 +14,15 @@ The `run-social-media-campaign` skill runs a four-phase social media campaign wo
 4. **Downloadable Content Calendar and Deliverables Bundle**: Outputs a Markdown preview table in chat (10 core columns plus 4 optional tracking columns: `Behavioral Trigger`, `Color Role/Palette`, `Hook Angle`, and `Visual Archetype`), `captions.docx`, `calendar.xlsx` (including exact `Scheduled Time`), `posts.zip` bundling all post folders and assets, and an optional UTF-8 `.csv` export when requested.
 5. **Ongoing Campaign Modes (Optional)**: Supports **Content Matrix** ideation (`Pillars x Formats` for 14 to 30 day plans), a **Cross-Platform Content Repurposing** shortcut (turn one blog, post, brochure, or transcript into platform-native posts), and **Phase 5 Post-Campaign Performance Analysis** (review exported metrics back against pillars, triggers, hooks, archetypes, and publish times to guide your next cycle).
 
-Modular preset files inside `references/` keep context lean so Gemini loads only the design module, prompt blueprint, copy framework, brand profile, or heuristic table needed for the current task. Built-in defaults keep copy clean (sparing, appropriate emojis in social media captions only and no em dashes), default to English (with Sinhala and bilingual support available), and keep your brand color palette and logo rules primary.
+Modular preset files inside `references/` keep context lean so the agent (Gemini, Claude, or another compatible runtime) loads only the design module, prompt blueprint, copy framework, brand profile, or heuristic table needed for the current task. Built-in defaults keep copy clean (sparing, appropriate emojis in social media captions only and no em dashes), default to English (with Sinhala and bilingual support available), and keep your brand color palette and logo rules primary.
 
 ### Official Reference Specifications
 
-This skill aligns with:
+This skill follows the open **Agent Skills** standard (`https://agentskills.io/`) and aligns with:
 - Create and manage skills for Gemini Apps: `https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DAndroid`
 - Write effective skills for Gemini Apps: `https://support.google.com/gemini/answer/17102773?hl=en`
 - Creating Agent Skills (Gemini CLI): `https://geminicli.com/docs/cli/creating-skills/`
+- The Complete Guide to Building Skills for Claude: `https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf`
 
 ---
 
@@ -46,7 +47,7 @@ Instead of long comma-separated keyword lists, every Phase 3 slot produces:
 1. **Content Remix and Pattern Match Note**: Adapts the composition pattern from your goal or attached reference images directly to your brand identity (without copying another brand).
 2. **Prompt Component Metadata**: A compact YAML summary capturing `archetype`, `one_idea`, `focal_order`, `negative_space`, `lighting_camera`, `color_roles`, `reference_assets`, `anti_patterns`, and `aspect_ratio`.
 3. **Narrative Image Prompt**: 1 to 2 cohesive paragraphs integrating subject, local setting, 1st/2nd/3rd focal hierarchy, 60/30/10 brand hex roles, lighting/lens/texture cues, minimal typography (keeping Sinhala text out of generated pixels to avoid distortion), exact logo placement, and anti-pattern exclusions.
-4. **Actual Generated Image**: Produced via the active image generation tool whenever available (otherwise Gemini states the limitation clearly and provides the complete prompt).
+4. **Actual Generated Image**: Produced via the active image generation tool whenever available (for example, built-in image generation in Gemini Apps or a connected image MCP tool in Claude; otherwise the agent states the limitation clearly and provides the complete prompt).
 
 ---
 
@@ -96,6 +97,80 @@ Inside an active Gemini CLI session:
 - `/skills reload` picks up changes without restarting.
 - `/skills enable run-social-media-campaign` or `/skills disable run-social-media-campaign` toggles it on or off.
 
+### Option C: Upload to Claude.ai / Claude Desktop
+
+Because `SKILL.md` uses only the standard Agent Skills frontmatter keys (`name` and `description`) with no vendor-only extensions, the same skill works directly on Claude.
+
+1. Open [claude.ai](https://claude.ai) (or Claude Desktop) and go to **Settings > Capabilities**.
+2. Enable **Code execution and file creation** (required for custom skills and for generating real `captions.docx`, `calendar.xlsx`, and `posts.zip` downloads).
+3. Go to **Customize > Skills** (or your workspace Skills upload panel) and select **Upload a skill**.
+4. Upload a **wrapped-folder `.zip` archive** where `run-social-media-campaign/` is the single top-level directory inside the archive (do not zip loose files at the root, and **omit `README.md` from inside the uploaded skill archive** per Anthropic's official guide; keep `README.md` at the repository level for human readers):
+
+```text
+run-social-media-campaign.zip
+`-- run-social-media-campaign/
+    |-- SKILL.md
+    `-- references/
+        |-- brand-profile-template.md
+        |-- color-and-behavior-heuristics.md
+        |-- copy-frameworks.md
+        |-- deliverables-and-formats.md
+        |-- narrative-prompt-blueprint.md
+        |-- ongoing-campaign-workflows.md
+        `-- visual-archetypes.md
+```
+
+5. Confirm `run-social-media-campaign` appears enabled.
+   - Note on images in Claude: With **Code execution and file creation** enabled, Claude can generate downloadable `captions.docx`, `calendar.xlsx`, and `posts.zip` files directly. Because Claude does not include a built-in raster image generator by default, Phase 3 delivers full narrative prompts and metadata unless an image generation MCP tool is connected.
+
+### Option D: Install Locally for Claude Code (CLI) and Other Agent Tools
+
+Copy the `run-social-media-campaign` folder (containing `SKILL.md` and `references/`) into:
+
+- **Claude Code global skill**: `~/.claude/skills/run-social-media-campaign/`
+- **Claude Code project skill**: `.claude/skills/run-social-media-campaign/`
+- **Claude Code plugin (optional)**: This repo includes a `.claude-plugin/plugin.json` manifest (with `author`, `license`, and `icon`) pointing `"skills": "./"` so it can be validated (`claude plugin validate .`) or installed on Claude Code 2.1.275+:
+
+```bash
+/plugin install run-social-media-campaign --marketplace ChamikaKarunarathna/run-social-media-campaign
+```
+
+Exclude `.claude-plugin/` when building standalone `.zip` uploads for Claude.ai or Gemini Apps.
+- **Universal Agent Skills path** (Cursor, Codex, GitHub Copilot / VS Code, Gemini CLI, and other compatible tools): `.agents/skills/run-social-media-campaign/` or `~/.agents/skills/run-social-media-campaign/`
+
+### Building One Universal `.zip` (Works on Both Claude.ai and Gemini Apps)
+
+Always wrap the `run-social-media-campaign/` folder itself and exclude `.git`, `.claude-plugin`, hidden system files, and `README.md` (Anthropic's Claude Skills guide recommends keeping `README.md` outside the uploaded skill archive):
+
+```bash
+# macOS / Linux (run from the parent directory containing run-social-media-campaign/)
+zip -r run-social-media-campaign.zip run-social-media-campaign \
+  -x "*/.git/*" "*/.claude-plugin/*" "*/README.md" "*/.DS_Store" "*__MACOSX*" "*.pyc"
+```
+
+```powershell
+# Windows PowerShell (run from the parent directory containing run-social-media-campaign\)
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$src = (Resolve-Path 'run-social-media-campaign').Path
+$dst = Join-Path (Get-Location) 'run-social-media-campaign.zip'
+$zip = [System.IO.Compression.ZipFile]::Open($dst, 'Create')
+Get-ChildItem $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\\.git\\' -and $_.FullName -notmatch '\\\.claude-plugin\\' -and $_.Name -notin '.DS_Store','README.md' } | ForEach-Object {
+  $rel = 'run-social-media-campaign/' + ($_.FullName.Substring($src.Length + 1) -replace '\\', '/')
+  [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel) | Out-Null
+}
+$zip.Dispose()
+```
+
+### Compatibility Summary
+
+| Platform | Skill Upload / Install | `captions.docx`, `calendar.xlsx`, `posts.zip` | Generated Images |
+| --- | --- | --- | --- |
+| **Gemini Apps (Web)** | `Menu > Customize > Skills > Create > Upload` | Supported when code/file execution is active | Built-in image generation |
+| **Gemini CLI** | `.gemini/skills/` or `~/.gemini/skills/` | Fallback to Markdown/CSV if tools disabled | Prompt-only unless image tool connected |
+| **Claude.ai / Desktop** | `Settings > Capabilities` + Skills `.zip` upload | Supported with Code execution and file creation ON | Prompt-only unless image MCP tool connected |
+| **Claude Code (CLI)** | `.claude/skills/` or `~/.claude/skills/` | Supported via local shell/tools | Prompt-only unless image MCP tool connected |
+| **Plain AI Chat (No Skills)** | Paste the body of `SKILL.md` (below the second `---`) into Project/System Instructions | Depends on chat file tools | Depends on chat image tool |
+
 ---
 
 ## 4. How to Apply This Update
@@ -110,15 +185,20 @@ If you previously installed an older version of `run-social-media-campaign`:
 2. **Gemini CLI (Local)**:
    - Replace `SKILL.md`, `README.md`, and the `references/` subfolder inside `.gemini/skills/run-social-media-campaign/` or `~/.gemini/skills/run-social-media-campaign/` (if using `gemini skills link`, updating the source folder takes effect automatically).
    - Run `/skills reload` in your active Gemini CLI session, then `/skills list` to verify the updated skill description.
+3. **Claude.ai / Claude Desktop**:
+   - Open Skills management, remove or replace the old `run-social-media-campaign` entry, and upload the newly built wrapped-folder `.zip`.
+   - Start a new chat so the updated instructions load cleanly.
+4. **Claude Code (Local)**:
+   - Replace `SKILL.md`, `README.md`, and `references/` inside `.claude/skills/run-social-media-campaign/` or `~/.claude/skills/run-social-media-campaign/` and start a new session.
 
 ---
 
 ## 5. Activation and Usage
 
-- **Explicit invocation**: Type `/` in Gemini chat to pick `run-social-media-campaign`, or type `@run-social-media-campaign` directly in your prompt.
-- **Automatic triggering**: When enabled, Gemini reads the `description` metadata and can auto-trigger on matching requests (campaign planning, calendars with posting times, visual prompt systems, behavioral messaging, color psychology, or English/Sinhala promotional posts).
-- **Selective loading**: Gemini reads only the needed file in `references/` (`brand-profile-template.md`, `copy-frameworks.md`, `visual-archetypes.md`, `narrative-prompt-blueprint.md`, `color-and-behavior-heuristics.md`, or `ongoing-campaign-workflows.md`) rather than dumping large libraries into context.
-- **Persistent brand profile tip**: Copy `references/brand-profile-template.md` to `references/brand-profile.md` (or `voice.md`), fill it in once, and include it in your skill folder or attach it in chat so Gemini skips repeat discovery questions across campaigns.
+- **Explicit invocation**: Type `/` in Gemini or Claude Code chat to select `run-social-media-campaign`, or type `@run-social-media-campaign` in Gemini chat. On Claude.ai, you can mention the skill name or describe your campaign task directly.
+- **Automatic triggering**: When enabled, the host AI reads the `description` metadata and can auto-trigger on matching requests (campaign planning, calendars with posting times, visual prompt systems, behavioral messaging, color psychology, or English/Sinhala promotional posts).
+- **Selective loading**: The agent reads only the needed file in `references/` (`brand-profile-template.md`, `copy-frameworks.md`, `deliverables-and-formats.md`, `visual-archetypes.md`, `narrative-prompt-blueprint.md`, `color-and-behavior-heuristics.md`, or `ongoing-campaign-workflows.md`) rather than dumping large libraries into context.
+- **Persistent brand profile tip**: Copy `references/brand-profile-template.md` to `references/brand-profile.md` (or `voice.md`), fill it in once, and include it in your skill folder or attach it in chat so repeat discovery questions are skipped across campaigns.
 
 ---
 
@@ -188,9 +268,10 @@ Please analyze the attached materials first, then start the Phase 1 interview wi
 
 ## 8. Quick Troubleshooting
 
-- **Skill does not trigger automatically**: Invoke it directly with `/` or `@run-social-media-campaign`, and confirm it is enabled under **Menu > Customize > Skills** (or `/skills list` in Gemini CLI).
-- **Old instructions still appear**: Remove duplicate skill entries, start a fresh chat in Gemini Apps, or run `/skills reload` in Gemini CLI.
+- **Skill does not trigger automatically**: Invoke it directly with `/` or `@run-social-media-campaign` (where supported), and confirm it is enabled in Gemini (**Menu > Customize > Skills**), Gemini CLI (`/skills list`), or Claude (**Settings > Capabilities** and Skills).
+- **Claude.ai `.zip` upload error**: Make sure the `.zip` wraps `run-social-media-campaign/` as a single top-level directory (not loose files), that the folder name matches `name: run-social-media-campaign` exactly, that `SKILL.md` is capitalized and inside that folder, and that **Code execution and file creation** is turned on under **Settings > Capabilities**.
+- **Old instructions still appear**: Remove duplicate skill entries, start a fresh chat in Gemini Apps or Claude.ai, or run `/skills reload` in Gemini CLI.
 - **Reference files were not loaded**: Confirm `references/` sits beside `SKILL.md` inside `run-social-media-campaign/`; if you uploaded only `SKILL.md`, inline fallback rules still work seamlessly.
-- **Upload fails on `.zip`**: Verify total size is under 100 MB, remove `.DS_Store` or `__MACOSX` files, avoid script files, and try uploading the uncompressed folder directly.
+- **Upload fails on `.zip`**: Verify total size is lean (well under platform limits such as 100 MB on Gemini Apps and file count limits such as 100 files on Gemini / 200 on Claude), remove `.DS_Store` or `__MACOSX` files, avoid script files, and on Gemini Apps try uploading the uncompressed folder directly.
 - **Sinhala text looks garbled in Word, Excel, or CSV**: Select a Sinhala-capable font (such as Noto Sans Sinhala or Nirmala UI) in Word or Excel. For optional `.csv` files in Excel, use **Data > Get Data > From File > From Text/CSV**, pick **65001: Unicode (UTF-8)**, and load (or import directly into Google Sheets).
-- **Downloads or images could not be generated**: Real `.docx`, `.xlsx`, `.zip`, and `.png` files require active file/code execution and image generation tools. In text-only sessions, Gemini notes the limitation honestly and delivers complete prompts, metadata, copy, and UTF-8 CSV data instead.
+- **Downloads or images could not be generated**: Real `.docx`, `.xlsx`, `.zip`, and `.png` files require active file/code execution and image generation tools. In Claude without an image MCP server (or text-only sessions), the skill notes the limitation honestly and delivers complete prompts, metadata, copy, and UTF-8 CSV data instead.

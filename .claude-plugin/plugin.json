@@ -1,0 +1,14 @@
+{
+  "name": "run-social-media-campaign",
+  "version": "1.0.0",
+  "description": "End-to-end social media campaign skill: discovery interview, goal-aligned marketing plan, copywriting frameworks, visual archetypes, narrative image prompts, post scorer, and calendar deliverables bundle.",
+  "author": {
+    "name": "Chamika Karunarathna",
+    "url": "https://github.com/ChamikaKarunarathna"
+  },
+  "license": "MIT",
+  "homepage": "https://run-social-media-campaign-skill.vercel.app/",
+  "repository": "https://github.com/ChamikaKarunarathna/run-social-media-campaign",
+  "icon": "./.claude-plugin/icon.png",
+  "skills": "./"
+}

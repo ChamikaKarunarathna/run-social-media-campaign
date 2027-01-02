@@ -1,6 +1,6 @@
 ---
 name: run-social-media-campaign
-description: Analyzes any business, reads optional brand voice profiles, runs a multi-turn discovery interview, builds marketing plans with optional Content Matrix ideation, repurposes existing assets across platforms, generates framework-backed captions, hook variants, pinned comments, carousel and video scripts, post scores, narrative image prompts, and visuals when available, exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV, and runs optional post-campaign reviews. Supports English and Sinhala with sparing caption emojis and no em dashes. Use when asked to plan campaigns, build content calendars, repurpose content, script carousels or Reels, review post metrics, or draft English or Sinhala promotional posts.
+description: Analyzes any business, reads optional brand voice profiles, runs a discovery interview, builds marketing plans with optional Content Matrix ideation, repurposes content across platforms, generates framework-backed captions, hook variants, pinned comments, carousel/video scripts, post scores, narrative image prompts, and visuals when available, exports Markdown, captions.docx, calendar.xlsx (with publish times), posts.zip, and optional CSV, and runs optional post reviews. Supports English and Sinhala with sparing caption emojis and no em dashes. Use when asked to plan campaigns, build calendars, repurpose content, script carousels or Reels, review post metrics, or draft English/Sinhala posts. Do NOT use for paid ad bid management, SEO audits, or general coding/spreadsheet tasks.
 ---
 
 # Run Social Media Campaign
@@ -16,6 +16,7 @@ Follow this four-phase workflow to analyze a business, capture audience behavior
   - `references/copy-frameworks.md` when selecting a copywriting framework (`PAS`, `AIDA`, `BAB`, `STAR`, or Two-Line Contrast Hook) and checking anti-cliche phrasing in Phase 3.
   - `references/visual-archetypes.md` when selecting a visual archetype or niche design module in Phase 2/3.
   - `references/narrative-prompt-blueprint.md` when remixing patterns, referencing attached images, or assembling Phase 3 narrative prompts.
+  - `references/deliverables-and-formats.md` when scripting Carousel/Short-Form Video slots in Phase 3 or building Phase 4 `.docx`, `.xlsx`, `.csv`, and `.zip` deliverables.
   - `references/ongoing-campaign-workflows.md` when running Content Matrix ideation, Cross-Platform Repurposing mode, or optional Phase 5 post-campaign performance analysis.
   - If a reference file is absent (for example, standalone `SKILL.md` upload), apply the compact inline rules in this file seamlessly.
 - **No guessing**: Never invent prices, discounts, product specs, launch dates, brand colors, locations, contact details, or audience survey stats. Stop and ask when required data is missing.
@@ -240,29 +241,9 @@ aspect_ratio: [Ratio]
 
 ### Additional Format Templates (When Scheduled)
 
-#### Carousel Slide-by-Slide Script Template (Use for Carousel Slots)
-
-Keep one idea per slide, consistent aspect ratio (`4:5` or `1:1`), and consistent 60/30/10 brand palette continuity across all slides:
-
-```markdown
-**Carousel Slide Script ([N] Slides, Consistent [4:5 | 1:1]):**
-- **Slide 1 (Hook Cover)**: [Headline under 10 words] | Visual cue: [Hero anchor, swipe prompt, brand mark]
-- **Slide 2 to [N-1] (One Point per Slide)**: [Short headline] + [1 concise supporting line] | Visual cue: [Grid/icon/photo detail with 20 to 30% open space]
-- **Slide [N] (CTA Slide)**: [Single-minded CTA and contact/link or placeholder] | Visual cue: [Clean accent pill + logo lock]
-```
-
-#### Short-Form Video / Reels Script Template (Use for Reels, TikTok, or YouTube Shorts)
-
-```markdown
-**Short-Form Video Script ([Duration, e.g., 15 to 30 sec], 9:16):**
-- **0 to 3 sec (Visual + Spoken Hook)**: [First frame motion/subject] | Spoken: [Short hook line] | On-screen text: [Minimal high-contrast label]
-- **3 to [End-4] sec (Paced Beats)**:
-  - Beat 1: [Visual/B-roll cue] | Spoken: [Line] | On-screen text: [Cue]
-  - Beat 2: [Visual/B-roll cue] | Spoken: [Line] | On-screen text: [Cue]
-- **Closing Beat (Single-Minded CTA)**: [Final shot] | Spoken + text: [One clear action]
-- **Sinhala / Bilingual Spoken Note**: [Natural conversational phrasing and pacing; keep generated cover graphic text minimal/English-only if glyph distortion risk exists]
-- **9:16 Cover Frame**: [Include Prompt Component Metadata and Narrative Image Prompt above for the cover image]
-```
+Load `references/deliverables-and-formats.md` for full templates. Compact inline rules:
+- **Carousel (`4:5` or `1:1` consistent)**: Slide 1 hook cover (under 10 words + swipe cue), Slides 2 to N-1 one idea per slide (20 to 30 percent open space), Slide N single-minded CTA + logo lock.
+- **Reels / TikTok / Shorts (`9:16`)**: `0 to 3 sec` visual/spoken hook, paced B-roll/text beats, closing single-minded CTA, natural Sinhala/bilingual cadence note, plus `9:16` cover frame metadata and narrative prompt.
 
 For large campaigns (more than 10 posts), ask whether the user prefers generating posts in batches (for example, Week 1 first) to review visual consistency and brand alignment before generating the rest.
 
@@ -291,38 +272,9 @@ Use the **10 core columns** in exact order, plus the **4 optional tracking colum
    - Always include the local time zone in `Scheduled Time` (for example, `09:30 AM IST` or `18:00 (+05:30)`).
    - Default `Status` to `Scheduled` (or `Draft` if placeholders remain in the caption).
 
-2. **`captions.docx` (Downloadable Word Document)**: Generate a clean, ready-to-edit `.docx` file (compatible with Microsoft Word and Google Docs) containing:
-   - Header block with business name, campaign dates, time zone, language, brand palette, and active defaults.
-   - One structured section per post ordered chronologically by `Date` and `Scheduled Time`, including schedule metadata, `Visual Archetype`, `Copywriting Framework`, Attention Plan, Color Psychology and Accessibility Mapping, Content Remix note, full Caption (preserving `English:` and `Sinhala:` paragraph separation if bilingual), Carousel or Video Script (when applicable), CTA, Hashtags, Pinned Comment, Multi-Variant Hook Options (for priority slots), Pre-Publish Post Score, Prompt Metadata, and Narrative Image Prompt.
-   - Unicode-safe font support (such as Noto Sans Sinhala or Nirmala UI fallback when Sinhala text is included).
-   - If `.docx` generation is unavailable in the current environment, state that clearly and output copy ready to paste into Word or Google Docs.
-
-3. **`calendar.xlsx` (Downloadable Excel Workbook)**: Generate a real `.xlsx` workbook containing:
-   - Primary sheet `Content Calendar` with the exact active headers (10 core plus 4 optional tracking columns unless overridden).
-   - Formatted for immediate use: bold styled header row, frozen top row, auto-filter enabled, wrapped text on `Caption`, `CTA`, and `Color Role/Palette`, comfortable column widths, top alignment, and Unicode-safe Sinhala font support.
-   - Optional second sheet `Campaign Summary` covering objectives, behavioral drivers, dates, time zone, total posts, pillar percentages/rationales/archetypes, platforms, KPIs, and overrides.
-   - Strict 1-to-1 parity across Phase 3 posts, Markdown table, `captions.docx`, and `calendar.xlsx`.
-   - **Optional CSV export**: Whenever the user requests `.csv` (or if `.xlsx` creation is unavailable), provide a UTF-8 RFC 4180 CSV (`content-calendar-[business-slug].csv`, BOM when supported for Excel Sinhala display) using the exact same column headers and double-quote escaping (`""` for internal quotes), stating clearly if `calendar.xlsx` could not be created.
-
-4. **`posts.zip` (Downloadable Post Archive)**: Bundle all outputs into a single `.zip` archive named `posts.zip`:
-
-```text
-posts.zip
-|-- captions.docx
-|-- calendar.xlsx
-`-- posts/
-    |-- slot-01-[platform]-[format]/
-    |   |-- post.txt            # Schedule, Archetype, Framework, Attention Plan, Color Mapping, Remix Note, Caption, CTA, Hashtags, Pinned Comment, Hook Variants, Post Score, Prompt Metadata, Narrative Prompt
-    |   `-- slot-01-*.png       # Generated image file (when image generation succeeded)
-    `-- slot-02-[platform]-[format]/
-        |-- post.txt
-        `-- slot-02-*.png
-```
-
-   - Include `content-calendar-[business-slug].csv` at the root of `posts.zip` only if CSV export was requested or used as fallback.
-   - Save every `post.txt` in UTF-8 encoding and match filenames verbatim to `Visual Reference/File`.
-   - Exclude hidden system files (`.DS_Store`, `__MACOSX`), temporary files, and fake placeholder images.
-   - If `.zip` bundling is unavailable in the current environment, state that clearly and list each generated file individually.
+2. **`captions.docx` (Word / Google Docs)**: Chronological document with campaign header, all post sections, scripts (if applicable), Pinned Comments, hook variants, Post Scores, Prompt Metadata, Narrative Prompts, and Unicode-safe Sinhala font fallback (`Noto Sans Sinhala` or `Nirmala UI`). Follow `references/deliverables-and-formats.md`; if `.docx` creation is unavailable, state that clearly and output paste-ready copy.
+3. **`calendar.xlsx` (Excel Workbook)**: `Content Calendar` sheet with exact active column headers (10 core + 4 optional), exact `Scheduled Time` with time zone, bold frozen header, auto-filter, wrapped text, Unicode-safe Sinhala font, and optional `Campaign Summary` tab. Strict 1-to-1 parity with Phase 3, Markdown table, and `captions.docx`. When `.csv` is requested (or `.xlsx` is unavailable), emit a UTF-8 RFC 4180 CSV (`content-calendar-[business-slug].csv`, BOM for Excel Sinhala when supported) and note clearly if `.xlsx` could not be created.
+4. **`posts.zip` (Archive)**: Bundle `captions.docx`, `calendar.xlsx`, optional CSV (if requested/fallback), and `posts/slot-XX-[platform]-[format]/` folders containing UTF-8 `post.txt` plus matching generated `.png` files (no hidden/temp/fake placeholder files). Follow `references/deliverables-and-formats.md`; if `.zip` bundling is unavailable, list each generated file individually.
 
 ---
 
